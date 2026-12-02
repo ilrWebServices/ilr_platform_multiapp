@@ -18,6 +18,7 @@ sub vcl_recv {
         || req.url ~ "^/\.env"
         || req.url ~ "^/api/server/version"
         || req.url ~ "f(\[|%5B)\d(\]|%5D)="
+        || req.url ~ "^/core/install.php"
     ) {
         return(synth(404));
     }
